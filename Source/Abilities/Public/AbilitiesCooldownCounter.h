@@ -2,9 +2,10 @@
 
 #pragma once
 
-#include <CoreMinimal.h>
-#include <Engine/EngineTypes.h>
 #include "Misc/SASOwnedStruct.h"
+
+#include <Engine/EngineTypes.h>
+
 #include "AbilitiesCooldownCounter.generated.h"
 
 
@@ -14,13 +15,11 @@ struct ABILITIES_API FAbilitiesCooldownCounter : public FSASOwnedStruct
 	GENERATED_BODY()
 
 protected:
-
 	UPROPERTY()
-	TMap<UClass*, FTimerHandle> Handles;
+	TMap<UClass*, struct FTimerHandle> Handles;
 
 
 public:
-
 	// Starts the cooldown of an ability locally. See UAbility::StartCooldown
 	// @param Ability to start
 	// @param Duration in seconds of the cooldown
@@ -38,12 +37,14 @@ public:
 	// @return false if cooldown wasn't active or didn't update.
 	bool TrySetRemaining(UClass* Ability, float Duration);
 
-	bool IsCoolingDown(UClass* Ability) const { return Handles.Contains(Ability); }
+	bool IsCoolingDown(UClass* Ability) const
+	{
+		return Handles.Contains(Ability);
+	}
 	float GetRemaining(UClass* Ability) const;
 
 private:
-
-	FTimerManager* GetTimerManager() const;
+	class FTimerManager* GetTimerManager() const;
 
 	void OnReady(UClass* Ability);
 };

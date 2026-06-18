@@ -1419,7 +1419,7 @@ namespace Automatron
 	inline bool FTestSpec::SetGameMode(UWorld* World, FTestWorldSettings& Settings)
 	{
 		if ((!World->IsNetMode(NM_DedicatedServer) && !World->IsNetMode(NM_ListenServer)) ||
-			World->GetAuthGameMode())
+			World->GetAuthGameMode<AGameModeBase>())
 		{
 			return false;
 		}
