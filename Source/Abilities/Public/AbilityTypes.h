@@ -42,7 +42,7 @@ struct FAbilityStateTransition
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Transition,
 		meta = (Bitmask, BitmaskEnum = "/Script/Abilities.EAbilityTransitionFlag"))
-	EAbilityTransitionFlag Flags;
+	EAbilityTransitionFlag Flags = EAbilityTransitionFlag::None;
 
 
 	void Swap();

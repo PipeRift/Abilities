@@ -29,6 +29,7 @@ public:
 		bHasCast = false;
 		TickMode = EAbilityTickMode::DuringActivationOnly;
 
+		bHasCooldown = true;
 		CooldownDuration = 0.1f;
 		CooldownMode = EAbilityCooldownMode::Manual;
 	}
